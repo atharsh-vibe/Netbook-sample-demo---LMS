@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  /* --- Netbook LMS tokens (extracted from the Figma file) --- */
+  --color-brand: #2796fd;
+  --color-brand-dark: #1b7be0;
+  --color-brand-soft: #eef9ff;
+  --color-brand-active: #c9e6ff;
+  --color-accent: #facf39;
+  --color-ink: #111111;
+
+  --color-body: #2f343e;
+  --color-muted: #637381;
+  --color-faint: #8c8c8c;
+  --color-line: #f6f7f8;
+  --color-track: #f3f5f5;
+
+  --color-progress: #00bbcc;
+  --color-stat-orange: #ffab00;
+  --color-stat-blue: #dcf5ff;
+  --color-stat-green: #eaf7f2;
+  --color-stat-red: #fbddE0;
+
+  --shadow-card: 0 12px 24px -4px rgba(145, 158, 171, 0.12),
+    0 0 2px 0 rgba(145, 158, 171, 0.2);
+  --shadow-card-sm: 0 4px 12px -2px rgba(145, 158, 171, 0.1),
+    0 0 2px 0 rgba(145, 158, 171, 0.08);
+  --shadow-pop: 0 24px 48px -12px rgba(17, 17, 17, 0.18);
+
+  --radius-card: 12px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+}
+
+/* Thin, unobtrusive scrollbars so the dense LMS tables stay readable. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d7dee3 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d7dee3;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* The deck renders live screens inside iframes; kill the focus ring noise. */
+.deck-frame {
+  border: 0;
+  display: block;
+  background: #fff;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .slide-page {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .slide-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /*
+   * A screen slide is narrower than the sheet so that even the tallest
+   * screen (1276px) fits on a single page instead of spilling over.
+   */
+  .slide-inner {
+    width: 190mm !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+  }
+
+  .slide-inner h3,
+  .slide-inner p {
+    max-width: 100%;
+  }
+
+  body {
+    background: #fff;
+  }
 }
